@@ -1,0 +1,22 @@
+{
+  "name": "local-mods",
+  "owner": { "name": "local" },
+  "metadata": { "description": "Claude Code mods: a sidecar Claude in a tmux split, calmer long replies in the terminal, and read-aloud for selected text" },
+  "plugins": [
+    {
+      "name": "speak-selection",
+      "source": "./speak-selection",
+      "description": "Read selected transcript text aloud with Kokoro, falling back to macOS say"
+    },
+    {
+      "name": "sidecar",
+      "source": "./sidecar",
+      "description": "Start a prompt with >> to send it to a second, cheaper Claude in a tmux split beside this one"
+    },
+    {
+      "name": "reader",
+      "source": "./reader",
+      "description": "Calmer long replies in the terminal: reading width, headings, code and diagrams, tables, outline and browser view"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "reader",
+  "version": "0.4.3",
+  "description": "Calmer long replies in the terminal: reading width, heading levels, code between thin rules with its file, folding, diffs and mermaid diagrams drawn, callouts, the current section beside the prompt, an outline pane and a browser view",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "width": {
+      "type": "number",
+      "title": "Reading width",
+      "description": "Most columns a reply's text takes; 0 uses the full terminal width",
+      "default": 100
+    },
+    "headings": {
+      "type": "boolean",
+      "title": "Styled headings",
+      "description": "Give each heading level its own look and a little space above it",
+      "default": true
+    },
+    "cards": {
+      "type": "boolean",
+      "title": "Code cards",
+      "description": "Set code blocks and diagrams between two thin rules, the language on the top one",
+      "default": true
+    },
+    "foldAt": {
+      "type": "number",
+      "title": "Fold code longer than (lines)",
+      "description": "Code blocks with more lines show their first 15 and a button for the rest; 0 never folds",
+      "default": 25
+    },
+    "openWith": {
+      "type": "string",
+      "title": "Open files with",
+      "description": "Command a click on a code block's file runs, with {path} and {line} (e.g. cursor -g {path}:{line}); empty opens $VISUAL, $EDITOR or nvim in a tmux split, or the default app outside tmux",
+      "default": ""
+    },
+    "nameFiles": {
+      "type": "boolean",
+      "title": "Ask Claude to name files on code blocks",
+      "description": "Adds one sentence to the system prompt asking Claude to write a code block's file path on its fence line, so the reader can link it; costs a few tokens per request",
+      "default": false
+    }
+  }
+}

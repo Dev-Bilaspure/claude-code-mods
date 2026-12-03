@@ -1,0 +1,52 @@
+{
+  "name": "sidecar",
+  "version": "0.1.0",
+  "description": "Start a prompt with >> to send it to a second, cheaper Claude in a tmux split pane beside this one",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "model": {
+      "type": "string",
+      "title": "Sidecar model",
+      "description": "Model the sidecar session runs (an alias like sonnet, haiku, opus, or a full model id)",
+      "default": "sonnet"
+    },
+    "effort": {
+      "type": "string",
+      "title": "Sidecar effort",
+      "description": "Effort level the sidecar session runs at",
+      "default": "medium",
+      "options": ["low", "medium", "high", "xhigh", "max"]
+    },
+    "prefix": {
+      "type": "string",
+      "title": "Sidecar prefix",
+      "description": "What a prompt starts with to go to the sidecar",
+      "default": ">>"
+    },
+    "split": {
+      "type": "string",
+      "title": "Sidecar placement",
+      "description": "Where the sidecar pane opens relative to this one",
+      "default": "right",
+      "options": ["right", "below"]
+    },
+    "size": {
+      "type": "number",
+      "title": "Sidecar size (%)",
+      "description": "Share of this pane the sidecar takes when it opens",
+      "default": 50
+    },
+    "focus": {
+      "type": "boolean",
+      "title": "Focus sidecar on send",
+      "description": "Move tmux focus to the sidecar pane after sending to it",
+      "default": false
+    },
+    "claudeCommand": {
+      "type": "string",
+      "title": "Claude command",
+      "description": "Command used to start the sidecar session",
+      "default": "claude"
+    }
+  }
+}

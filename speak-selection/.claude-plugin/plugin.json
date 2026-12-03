@@ -1,0 +1,6 @@
+{
+  "name": "speak-selection",
+  "version": "0.2.1",
+  "description": "Reads the text you selected in the transcript aloud with Kokoro (local, falls back to macOS say): click the speaker above the prompt or run /speak",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,6 @@
+# Written by Claude Code when it loads a mod: its API types, regenerated per version.
+.claude-plugin/types/
+*/.claude-plugin/types/
+
+.DS_Store
+node_modules/
