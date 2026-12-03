@@ -65,3 +65,7 @@ claude plugin marketplace remove local-mods
 ## Development
 
 Each mod is a folder with `.claude-plugin/plugin.json`, `hooks/hooks.json` and a hooks module in `hooks/`. Check one with `claude plugin validate <folder>`; reader's tests run with `claude plugin test reader`.
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE).

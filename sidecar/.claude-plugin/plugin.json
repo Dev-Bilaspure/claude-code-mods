@@ -15,7 +15,13 @@
       "title": "Sidecar effort",
       "description": "Effort level the sidecar session runs at",
       "default": "medium",
-      "options": ["low", "medium", "high", "xhigh", "max"]
+      "options": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
     },
     "prefix": {
       "type": "string",
@@ -28,7 +34,10 @@
       "title": "Sidecar placement",
       "description": "Where the sidecar pane opens relative to this one",
       "default": "right",
-      "options": ["right", "below"]
+      "options": [
+        "right",
+        "below"
+      ]
     },
     "size": {
       "type": "number",
@@ -48,5 +57,6 @@
       "description": "Command used to start the sidecar session",
       "default": "claude"
     }
-  }
+  },
+  "license": "Apache-2.0"
 }

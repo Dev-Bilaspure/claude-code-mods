@@ -2,7 +2,7 @@
   "name": "reader",
   "version": "0.4.3",
   "description": "Calmer long replies in the terminal: reading width, heading levels, code between thin rules with its file, folding, diffs and mermaid diagrams drawn, callouts, the current section beside the prompt, an outline pane and a browser view",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "types": "./types/index.d.ts",
   "userConfig": {
     "width": {
