@@ -228,11 +228,14 @@ async function toggleSidecar($: Engine, want: 'hide' | 'show' | 'toggle') {
   return `Sidecar ${car.pane} is back.`
 }
 
-// Hand a message to the sidecar's mod through its inbox folder.
+// Hand a message to the sidecar's mod through its inbox folder: written aside,
+// then moved in whole. Moves and removals go through `mv` and `rm`, since
+// $.fs.rename and $.fs.remove arrived in Claude Code 2.1.333 and older
+// sessions lack them.
 async function deliver($: Engine, inbox: string, text: string) {
   const name = `${await $.clock.now()}-${Math.random().toString(36).slice(2, 8)}`
   await $.fs.write(`${inbox}/${name}.tmp`, text)
-  await $.fs.rename(`${inbox}/${name}.tmp`, `${inbox}/${name}.msg`)
+  await sh($, 'mv -f -- "$1" "$2"', `${inbox}/${name}.tmp`, `${inbox}/${name}.msg`)
 
   return `${inbox}/${name}.msg`
 }
@@ -278,14 +281,13 @@ async function poll($: Engine, inbox: string) {
       .sort()
     for (const name of names) {
       const claimed = `${inbox}/${name}.taken`
-      try {
-        // Rename claims it: a second copy of this mod loses the race.
-        await $.fs.rename(`${inbox}/${name}`, claimed)
-      } catch {
+      // Moving it claims it: a second copy of this mod finds it gone and moves on.
+      const claim = await $.process.run(['mv', '--', `${inbox}/${name}`, claimed], { timeoutMs: 5000 })
+      if (claim.exitCode !== 0) {
         continue
       }
       const text = await $.fs.read(claimed)
-      await $.fs.remove(claimed).catch(() => undefined)
+      await $.process.run(['rm', '-f', '--', claimed], { timeoutMs: 5000 }).catch(() => undefined)
       if (typeof text === 'string' && text.trim()) {
         await $.prompt.submit({ text, asUser: true })
       }
